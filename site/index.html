@@ -86,7 +86,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261202g">
 </head>
 <body class="app-loading">
@@ -205,6 +205,7 @@
   </header>
 
   <main class="container" id="main">
+    <h1 class="sr-only">Awesome Canada directory</h1>
     <aside class="filters-sidebar" id="filters-sidebar">
       <button class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
         <span class="filters-toggle-text">Filters</span>
@@ -232,7 +233,7 @@
     </aside>
 
     <section class="results">
-      <h1 class="page-heading">Official Canadian government tools, maps &amp; open data — curated and link-checked daily.</h1>
+      <p class="page-heading">Official Canadian government tools, maps &amp; open data — curated and link-checked daily.</p>
       <div class="results-header">
         <div class="results-context" id="results-context" aria-live="polite"></div>
         <div class="view-toggle" role="group" aria-label="View">

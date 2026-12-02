@@ -57,7 +57,7 @@ function browsePageShell({ title, description, canonicalPath, body, jsonLd, mark
   <meta name="twitter:card" content="summary_large_image">
 ${jsonLd ? `  <script type="application/ld+json">${jsonLd}</script>\n` : ''}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/ac-track.js?v=31ddde8" defer></script>
 </head>
@@ -198,7 +198,13 @@ function buildBrowsePages(resources) {
     if (byCategory.has(r.category)) byCategory.get(r.category).push(r);
   });
 
-  const urls = [`${BASE_URL}/`, `${BASE_URL}/browse/`, `${BASE_URL}/privacy`];
+  const maxDate = (items) => items.reduce((m, r) => (r.dateAdded && r.dateAdded > m ? r.dateAdded : m), '2024-01-01');
+  const allDate = maxDate(resources);
+  const urls = [
+    { loc: `${BASE_URL}/`, lastmod: allDate },
+    { loc: `${BASE_URL}/browse/`, lastmod: allDate },
+    { loc: `${BASE_URL}/privacy`, lastmod: '2026-12-02' }
+  ];
 
   // Category index
   const indexBody = `    <h1 class="browse-title">Browse by category</h1>
@@ -305,7 +311,7 @@ Catalogue JSON: ${BASE_URL}/data/resources.json
 ${mdSections}
 `;
     fs.writeFileSync(path.join(browseDir, `${cat.id}.md`), categoryMd);
-    urls.push(`${BASE_URL}/browse/${cat.id}`);
+    urls.push({ loc: `${BASE_URL}/browse/${cat.id}`, lastmod: maxDate(items) });
   }
 
   const homeMd = `# Awesome Canada
@@ -356,11 +362,10 @@ Attribute as "Awesome Canada (awesome-canada.ca)". Destinations keep their own t
   return urls;
 }
 
-function buildSitemap(urls) {
-  const today = new Date().toISOString().split('T')[0];
+function buildSitemap(entries) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${entries.map(e => `  <url><loc>${e.loc}</loc><lastmod>${e.lastmod}</lastmod></url>`).join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(SITE_DIR, 'sitemap.xml'), xml);
