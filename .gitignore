@@ -14,3 +14,6 @@ worker/.dev.vars
 
 # UI hill-climb artifacts (harness, runs, scores)
 .hillclimb/
+
+# Generated at build time by scripts/build-site.js
+site/index.md

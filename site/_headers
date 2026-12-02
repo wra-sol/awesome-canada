@@ -10,6 +10,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://github.com; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://stats.chesterhillsolutions.ca; connect-src 'self' https://stats.chesterhillsolutions.ca
+  Link: </llms.txt>; rel="llms", </index.md>; rel="alternate"; type="text/markdown"
 
 /og-image.png
   Cache-Control: public, max-age=3600, must-revalidate
@@ -22,3 +23,27 @@
 
 /data/*
   Cache-Control: public, max-age=3600
+
+# Machine-readable documents: explicit type + CORS so browser-based agents can fetch them.
+/AGENTS.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/browse/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

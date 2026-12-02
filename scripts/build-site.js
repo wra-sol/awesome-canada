@@ -34,7 +34,7 @@ function breadcrumbLd(items) {
   };
 }
 
-function browsePageShell({ title, description, canonicalPath, body, jsonLd }) {
+function browsePageShell({ title, description, canonicalPath, body, jsonLd, markdownPath }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,6 +43,7 @@ function browsePageShell({ title, description, canonicalPath, body, jsonLd }) {
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${BASE_URL}${canonicalPath}">
+  <link rel="alternate" type="text/markdown" href="${markdownPath || `${canonicalPath.replace(/\.html$/, '')}.md`}">
   <link rel="llms" href="/llms.txt">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <meta property="og:type" content="website">
@@ -215,8 +216,21 @@ ${CATEGORIES.map(c => {
     jsonLd: JSON.stringify(breadcrumbLd([
       { name: 'Home', url: `${BASE_URL}/` },
       { name: 'Browse', url: `${BASE_URL}/browse/` }
-    ]))
+    ])),
+    markdownPath: '/browse/index.md'
   }));
+
+  const browseIndexMd = `# Browse by category
+
+All ${resources.length} resources in the directory, grouped by what they help you do.
+Machine-readable catalogue: ${BASE_URL}/data/resources.json
+
+${CATEGORIES.map(c => {
+    const n = (byCategory.get(c.id) || []).length;
+    return `- [${c.title}](${BASE_URL}/browse/${c.id}.md): ${n} resources`;
+  }).join('\n')}
+`;
+  fs.writeFileSync(path.join(browseDir, 'index.md'), browseIndexMd);
 
   // One page per category, entries grouped by level of government
   const LEVEL_ORDER = ['Federal', 'Provincial', 'Regional', 'Municipal', 'Agency', 'Crown Corp'];
@@ -268,10 +282,71 @@ ${sections}`;
       description: `${items.length} official Canadian ${cat.title.toLowerCase()} resources — direct links to government tools, maps and open data at every level.`,
       canonicalPath: `/browse/${cat.id}.html`,
       body,
-      jsonLd
+      jsonLd,
+      markdownPath: `/browse/${cat.id}.md`
     }));
+
+    const mdSections = LEVEL_ORDER.filter(l => byLevel.has(l)).map(level =>
+      `## ${level}\n\n${byLevel.get(level).map(r =>
+        `- [${r.name}](${r.url}) — ${r.jurisdiction} · ${r.description}`
+      ).join('\n')}`
+    ).join('\n\n');
+    const categoryMd = `# ${cat.title}
+
+${items.length} curated official Canadian resources for ${cat.title.toLowerCase()}.
+Search and filter these in the directory: ${BASE_URL}/?cat=${cat.id}
+Catalogue JSON: ${BASE_URL}/data/resources.json
+
+${mdSections}
+`;
+    fs.writeFileSync(path.join(browseDir, `${cat.id}.md`), categoryMd);
     urls.push(`${BASE_URL}/browse/${cat.id}.html`);
   }
+
+  const homeMd = `# Awesome Canada
+
+> A curated, link-checked directory of ${resources.length} official Canadian government
+> resources: open data portals, interactive maps, calculators, registries and civic tools.
+
+## Start here
+
+- [Searchable directory](${BASE_URL}/): full-text search, filters, sort and pagination
+- [Catalogue JSON](${BASE_URL}/data/resources.json): every entry as structured data
+- [LLM index](${BASE_URL}/llms.txt): overview and category counts
+- [Full catalogue as Markdown](${BASE_URL}/llms-full.txt): grouped by category
+- [Sitemap](${BASE_URL}/sitemap.xml)
+- [Agent guide](${BASE_URL}/AGENTS.md)
+
+## Query contract
+
+Multi-select filters use \`|\` as the separator.
+
+| Param | Values |
+|---|---|
+| \`q\` | free text over name, description and tags |
+| \`kind\` | website, data, map, tool, documents, api |
+| \`level\` | Federal, Provincial, Regional, Municipal, Agency, Crown Corp |
+| \`cat\` | category id (see below) |
+| \`region\` | jurisdiction name, e.g. Ontario |
+| \`sort\` | random, name-asc, name-desc, jurisdiction-asc, category-asc, date-desc, likes-hour, likes-day, likes-month, likes-all |
+| \`view\` | grid or table |
+| \`page\` | 1-based page of 24 results |
+
+Example: ${BASE_URL}/?q=flood&level=Provincial&sort=name-asc
+
+## Categories
+
+${CATEGORIES.filter(c => (byCategory.get(c.id) || []).length > 0).map(c => {
+    const n = (byCategory.get(c.id) || []).length;
+    return `- [${c.title}](${BASE_URL}/browse/${c.id}.md): ${n} resources`;
+  }).join('\n')}
+
+## Licence
+
+Catalogue data is MIT-licensed: https://github.com/wra-sol/awesome-canada/blob/master/LICENSE
+Attribute as "Awesome Canada (awesome-canada.ca)". Destinations keep their own terms.
+`;
+  fs.writeFileSync(path.join(SITE_DIR, 'index.md'), homeMd);
 
   return urls;
 }
@@ -323,6 +398,14 @@ Every entry links to an official government or public-interest source and is che
 
 - [Full catalog as JSON](https://awesome-canada.ca/data/resources.json): every entry as structured JSON — name, url, jurisdiction, level, category, type, description, tags, dateAdded
 - [Full catalog as plain text](https://awesome-canada.ca/llms-full.txt): the same catalog in LLM-friendly markdown, grouped by category
+
+## Using this from an agent
+
+- Agent guide: https://awesome-canada.ca/AGENTS.md
+- Query contract: ?q=, ?kind=, ?level=, ?cat=, ?region= (repeat with |), ?sort=, ?view=table, ?page=N
+- Prefer data/resources.json over scraping; it is a static asset with max-age=3600.
+- No API key or account. Keep automated fetches at or below 1 request/second and send a descriptive User-Agent.
+- Markdown alternates: https://awesome-canada.ca/index.md and https://awesome-canada.ca/browse/<category>.md
 
 ## Browse by category
 
