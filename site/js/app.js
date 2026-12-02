@@ -340,24 +340,24 @@
     const pageItems = filteredResources.slice(start, start + ITEMS_PER_PAGE);
 
     if (filteredResources.length === 0) {
-      gridEl.style.display = 'none';
-      tableEl.style.display = 'none';
+      gridEl.hidden = true;
+      tableEl.hidden = true;
       paginationEl.style.display = 'none';
-      emptyEl.style.display = 'block';
+      emptyEl.hidden = false;
       renderContext(1);
       return;
     }
 
-    emptyEl.style.display = 'none';
+    emptyEl.hidden = true;
     paginationEl.style.display = 'flex';
 
     if (currentView === 'grid') {
-      gridEl.style.display = 'grid';
-      tableEl.style.display = 'none';
+      gridEl.hidden = false;
+      tableEl.hidden = true;
       renderGrid(pageItems);
     } else {
-      gridEl.style.display = 'none';
-      tableEl.style.display = 'block';
+      gridEl.hidden = true;
+      tableEl.hidden = false;
       renderTable(pageItems);
     }
 

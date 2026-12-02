@@ -2,6 +2,15 @@
 # Brand assets get short caches so rebrands propagate quickly; scrapers and
 # browsers still cache between checks.
 
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://github.com; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://stats.chesterhillsolutions.ca; connect-src 'self' https://stats.chesterhillsolutions.ca
+
 /og-image.png
   Cache-Control: public, max-age=3600, must-revalidate
 

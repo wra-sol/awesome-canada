@@ -21,6 +21,19 @@ function escapeHtml(str) {
   return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
 }
 
+function breadcrumbLd(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: it.url
+    }))
+  };
+}
+
 function browsePageShell({ title, description, canonicalPath, body, jsonLd }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -30,6 +43,7 @@ function browsePageShell({ title, description, canonicalPath, body, jsonLd }) {
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${BASE_URL}${canonicalPath}">
+  <link rel="llms" href="/llms.txt">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Awesome Canada">
@@ -37,6 +51,8 @@ function browsePageShell({ title, description, canonicalPath, body, jsonLd }) {
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${BASE_URL}${canonicalPath}">
   <meta property="og:image" content="${BASE_URL}/og-image.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 ${jsonLd ? `  <script type="application/ld+json">${jsonLd}</script>\n` : ''}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,10 +208,14 @@ ${CATEGORIES.map(c => {
     </ul>`;
 
   fs.writeFileSync(path.join(browseDir, 'index.html'), browsePageShell({
-    title: 'Browse Canadian Government Resources by Category — Awesome Canada',
-    description: `Browse all ${resources.length} curated Canadian government tools, maps and datasets by category: open data, planning, transit, taxes, heritage and more.`,
+    title: 'Browse Government Resources by Category — Awesome Canada',
+    description: `Browse ${resources.length} Canadian government tools, maps and open data by category — open data, transit, taxes, heritage and more.`,
     canonicalPath: '/browse/',
-    body: indexBody
+    body: indexBody,
+    jsonLd: JSON.stringify(breadcrumbLd([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Browse', url: `${BASE_URL}/browse/` }
+    ]))
   }));
 
   // One page per category, entries grouped by level of government
@@ -222,7 +242,7 @@ ${byLevel.get(level).map(r => `        <li><a href="${escapeHtml(r.url)}" rel="n
     <p class="browse-intro">${items.length} curated official resources. <a href="../?cat=${cat.id}">Search and filter these in the directory →</a></p>
 ${sections}`;
 
-    const jsonLd = JSON.stringify({
+    const itemListLd = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: `${cat.title} — Canadian government resources`,
@@ -233,11 +253,19 @@ ${sections}`;
         name: r.name,
         url: r.url
       }))
-    });
+    };
+    const jsonLd = JSON.stringify([
+      breadcrumbLd([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Browse', url: `${BASE_URL}/browse/` },
+        { name: cat.title, url: `${BASE_URL}/browse/${cat.id}.html` }
+      ]),
+      itemListLd
+    ]);
 
     fs.writeFileSync(path.join(browseDir, `${cat.id}.html`), browsePageShell({
       title: `${cat.title} — Canadian Government Resources | Awesome Canada`,
-      description: `${items.length} curated official Canadian resources for ${cat.title.toLowerCase()}: direct links to government tools, maps and datasets at every level of government.`,
+      description: `${items.length} official Canadian ${cat.title.toLowerCase()} resources — direct links to government tools, maps and open data at every level.`,
       canonicalPath: `/browse/${cat.id}.html`,
       body,
       jsonLd

@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects.
+# The homepage is served at "/", so the explicit file is a duplicate.
+/index.html / 301
