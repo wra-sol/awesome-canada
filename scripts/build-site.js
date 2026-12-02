@@ -270,14 +270,17 @@ ${sections}`;
         url: r.url
       }))
     };
-    const jsonLd = JSON.stringify([
-      breadcrumbLd([
-        { name: 'Home', url: `${BASE_URL}/` },
-        { name: 'Browse', url: `${BASE_URL}/browse/` },
-        { name: cat.title, url: `${BASE_URL}/browse/${cat.id}` }
-      ]),
-      itemListLd
+    const crumb = breadcrumbLd([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Browse', url: `${BASE_URL}/browse/` },
+      { name: cat.title, url: `${BASE_URL}/browse/${cat.id}` }
     ]);
+    delete crumb['@context'];
+    delete itemListLd['@context'];
+    const jsonLd = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [crumb, itemListLd]
+    });
 
     fs.writeFileSync(path.join(browseDir, `${cat.id}.html`), browsePageShell({
       title: `${cat.title} — Canadian Government Resources | Awesome Canada`,
