@@ -1423,7 +1423,7 @@
     "category": "aviation-marine",
     "type": "Airport portal",
     "description": "Winnipeg Richardson International Airport — live flight information, airlines and terminal services.",
-    "url": "https://www.ywgairport.ca/",
+    "url": "https://www.ywg.ca/en/passengers/",
     "tags": [
       "airport",
       "flights",
@@ -2144,7 +2144,7 @@
     "category": "benefits",
     "type": "Service finder",
     "description": "Ontario's 211 service: search the provincial database of community, health, social and government services by topic and location, find your regional 211 service, or reach a navigator by phone, text, chat or email at any hour.",
-    "url": "https://211ontario.ca/",
+    "url": "https://on.211.ca/",
     "tags": [
       "211",
       "social services",
@@ -3297,7 +3297,7 @@
     "category": "budget",
     "type": "Procurement open data",
     "description": "Weekly JSON/XML open data on Quebec public tenders and awarded contracts including municipalities — OCDS-inspired format since 2021.",
-    "url": "https://www.donneesquebec.ca/recherche/fr/dataset/d23b2e02-085d-43e5-9e6e-e1d558ebfdd5",
+    "url": "https://www.donneesquebec.ca/recherche/dataset/systeme-electronique-dappel-doffres-seao",
     "tags": [
       "quebec",
       "procurement",
@@ -4502,7 +4502,7 @@
     "category": "budget",
     "type": "Budget documents",
     "description": "Direct PDF downloads of Richmond Hill’s annual budget documents, including the adopted operating budget, capital budget, budget book, and presentation slides. Covers the full budget cycle from draft to adoption.",
-    "url": "https://www.richmondhill.ca/en/learn-more/Budget.aspx",
+    "url": "https://www.richmondhill.ca/city-council/budget-and-finance/",
     "tags": [
       "richmond hill",
       "budget",
@@ -10256,7 +10256,7 @@
     "category": "culture",
     "type": "Cultural",
     "description": "Explore Canadian coinage, commemorative releases, and numismatic history",
-    "url": "https://www.mint.ca/",
+    "url": "https://www.mint.ca/en",
     "tags": [
       "culture",
       "coins"
@@ -10540,7 +10540,7 @@
     "category": "culture",
     "type": "Archive search",
     "description": "Bibliothèque et Archives nationales du Québec's archival-records search tool (Pistard): search descriptions and digitized documents across Quebec's national archival holdings — civil registers, notarial archives, photographs, maps — searchable by keyword, name, place and date.",
-    "url": "https://pistard.banq.qc.ca",
+    "url": "https://advitam.banq.qc.ca/",
     "tags": [
       "quebec",
       "archives",
@@ -13876,7 +13876,7 @@
     "category": "elections",
     "type": "Election results portal",
     "description": "Standalone official results database: pick an election event, then read vote totals, turnout and seats won per electoral division from server-rendered tables.",
-    "url": "https://results.elections.ab.ca/",
+    "url": "https://officialresults.elections.ab.ca/",
     "tags": [
       "provincial",
       "elections",
@@ -23727,7 +23727,7 @@
     "category": "heritage",
     "type": "Archives database search",
     "description": "Search hundreds of thousands of descriptions in Saskatchewan's Permanent Collection — photos, maps, local histories, film and government records back to the Territorial era.",
-    "url": "https://search.saskarchives.com/",
+    "url": "https://www.saskarchives.com/",
     "tags": [
       "archives",
       "history",
@@ -24741,7 +24741,7 @@
     "category": "housing",
     "type": "Application portal",
     "description": "Civida's online application portal for community and affordable housing in the Edmonton region, run by the region's largest community housing provider (home for over 15,000 people). Applicants create an account, apply for housing and rent assistance, and existing tenants manage their application and tenancy online.",
-    "url": "https://apply.civida.ca/",
+    "url": "https://civida.ca/",
     "tags": [
       "apply",
       "community housing",
@@ -24910,7 +24910,7 @@
     "category": "housing",
     "type": "Provincial housing corporation",
     "description": "Prince Edward Island's housing corporation: apply for social housing and rent-geared-to-income units, mobile rental vouchers, emergency home repairs, and seniors housing across the province.",
-    "url": "https://peihousingcorp.ca/",
+    "url": "https://www.princeedwardisland.ca/en/information/housing/pei-housing-corporation",
     "tags": [
       "prince edward island",
       "social housing",
@@ -24974,7 +24974,7 @@
     "category": "housing",
     "type": "Territorial housing corporation",
     "description": "Yukon's housing corporation (Social Housing waitlist merged into Rent-Geared-to-Income in 2025): apply for RGI housing, senior and staff housing, and home repair and rental supplements.",
-    "url": "https://www.yukonhousing.ca/",
+    "url": "https://yukon.ca/en/housing-and-property",
     "tags": [
       "yukon",
       "rent-geared-to-income",
@@ -35645,7 +35645,7 @@
     "category": "planning-zoning",
     "type": "Building permits",
     "description": "Monthly building permit reports for the City of Weyburn, 2021–2026, plus annual summary reports back to 2018. Each monthly report lists permits issued by type, value, and location — track construction activity and development trends in southeast Saskatchewan.",
-    "url": "https://www.weyburn.ca/services/building-planning/building-permit-reports/",
+    "url": "https://www.weyburn.ca/build-invest-grow/building-residential-permits/",
     "tags": [
       "Weyburn",
       "building permits",
@@ -36698,7 +36698,7 @@
     "category": "safety",
     "type": "Emergency alerts",
     "description": "Capital Regional District's Public Alert Notification System: residents of the CRD's electoral areas (Salt Spring Island, Juan de Fuca and the Southern Gulf Islands) sign up for emergency alerts by text, email or phone.",
-    "url": "https://www.crd.ca/programs-services/fire-emergency/electoral-area-emergency-management/public-alert-notification-system",
+    "url": "https://www.crd.ca/programs-services/fire-emergency",
     "tags": [
       "alerts",
       "emergency",
@@ -37640,7 +37640,7 @@
     "category": "school-board",
     "type": "Dataset / directory",
     "description": "Official downloadable directory (PDF) of all 27 school divisions: addresses, phones, websites, board chairs, directors and CFOs; kept current via Publications Centre API.",
-    "url": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+    "url": "https://publications.saskatchewan.ca/#/products/48334",
     "tags": [
       "school divisions",
       "k-12",
@@ -37920,7 +37920,7 @@
     "category": "school-board",
     "type": "Boundary map",
     "description": "Interactive school finder map for Edmonton Catholic Schools. Enter an address to find the designated Catholic school by grade level and program type. Includes ward boundaries and trustee information.",
-    "url": "https://schoolmap.ecsd.net/",
+    "url": "https://schoolmap.ecsd.net/NextYear.aspx",
     "tags": [
       "school boundaries",
       "Edmonton",
@@ -39833,7 +39833,7 @@
     "category": "taxes",
     "type": "Calculator",
     "description": "Estimate your annual property tax in Vancouver based on assessed value and property classification",
-    "url": "https://vancouver.ca/home-property-development/property-taxes-and-assessments.aspx",
+    "url": "https://vancouver.ca/property-tax",
     "tags": [
       "Vancouver",
       "property",
@@ -41095,7 +41095,7 @@
     "category": "transit",
     "type": "Fare information",
     "description": "York Region Transit's official fares and passes page: fare prices, passes and concessions.",
-    "url": "https://www.yrt.ca/en/fares-and-passes/fares-and-passes.aspx",
+    "url": "https://www.yrt.ca/fares/paying-your-fare/",
     "tags": [
       "regional",
       "transit",
