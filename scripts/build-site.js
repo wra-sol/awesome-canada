@@ -176,7 +176,7 @@ ${body}
         <a href="../submit.html">Submit a link</a>
         <a href="../report.html">Report a broken link</a>
         <a href="../#about">About</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../privacy">Privacy</a>
         <a href="https://github.com/wra-sol/awesome-canada">GitHub</a>
         <a href="../data/resources.json">Data (JSON)</a>
       </nav>
@@ -198,7 +198,7 @@ function buildBrowsePages(resources) {
     if (byCategory.has(r.category)) byCategory.get(r.category).push(r);
   });
 
-  const urls = [`${BASE_URL}/`, `${BASE_URL}/browse/`, `${BASE_URL}/privacy.html`];
+  const urls = [`${BASE_URL}/`, `${BASE_URL}/browse/`, `${BASE_URL}/privacy`];
 
   // Category index
   const indexBody = `    <h1 class="browse-title">Browse by category</h1>
@@ -419,7 +419,7 @@ ${sections}
 - [Browse](https://awesome-canada.ca/browse/): static pages per category
 - [Submit a link](https://awesome-canada.ca/submit.html): suggest an official Canadian government resource
 - [Report a broken link](https://awesome-canada.ca/report.html)
-- [Privacy](https://awesome-canada.ca/privacy.html)
+- [Privacy](https://awesome-canada.ca/privacy)
 
 Generated ${today}.
 `;
