@@ -1070,6 +1070,12 @@ main.container.form-page {
   padding-bottom: var(--space-8);
 }
 
+.form-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
 .form-page-title {
   font-size: 28px;
   font-weight: 700;

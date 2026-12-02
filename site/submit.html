@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202f">
+  <link rel="stylesheet" href="css/styles.css?v=20261202g">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://awesome-canada.ca/submit#webpage", "name": "Submit a Link", "url": "https://awesome-canada.ca/submit", "description": "Suggest a new Canadian government data source or tool for the Awesome Canada directory. No account needed.", "isPartOf": {"@id": "https://awesome-canada.ca/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://awesome-canada.ca/"}, {"@type": "ListItem", "position": 2, "name": "Submit a Link", "item": "https://awesome-canada.ca/submit"}]}]}
   </script>
@@ -144,6 +144,7 @@
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
+      <h2 class="form-section-title">The resource</h2>
       <div class="form-group">
         <label for="name">Resource Name <span class="required">*</span></label>
         <input type="text" id="name" name="name" placeholder="e.g., Guelph Open Data — Building Permits" required maxlength="120">
@@ -155,6 +156,7 @@
         <small class="form-hint">Direct link to the dataset, tool, or portal — not a general homepage.</small>
       </div>
 
+      <h2 class="form-section-title">Where it fits</h2>
       <div class="form-row">
         <div class="form-group">
           <label for="level">Government Level <span class="required">*</span></label>
@@ -217,6 +219,7 @@
         </select>
       </div>
 
+      <h2 class="form-section-title">Describing it</h2>
       <div class="form-group">
         <label for="description">Description <span class="required">*</span></label>
         <textarea id="description" name="description" rows="4" placeholder="What can someone DO with this link? Include data format if known (CSV, GeoJSON, GTFS, API, etc.)" required maxlength="1000"></textarea>
