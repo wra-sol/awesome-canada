@@ -47,7 +47,7 @@
         "name": "Awesome Canada",
         "url": "https://awesome-canada.ca/",
         "description": "A curated, link-checked index of official Canadian government tools, maps, open data and civic services.",
-        "publisher": { "@type": "Organization", "name": "Awesome Canada", "url": "https://awesome-canada.ca/", "logo": "https://awesome-canada.ca/apple-touch-icon.png" },
+        "publisher": { "@type": "Organization", "@id": "https://awesome-canada.ca/#organization", "name": "Awesome Canada", "url": "https://awesome-canada.ca/", "logo": "https://awesome-canada.ca/apple-touch-icon.png" },
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
@@ -73,7 +73,7 @@
         "url": "https://awesome-canada.ca/",
         "license": "https://github.com/wra-sol/awesome-canada/blob/master/LICENSE",
         "isPartOf": { "@id": "https://awesome-canada.ca/#website" },
-        "creator": { "@type": "Organization", "name": "Awesome Canada", "url": "https://awesome-canada.ca/", "logo": "https://awesome-canada.ca/apple-touch-icon.png" },
+        "creator": { "@type": "Organization", "@id": "https://awesome-canada.ca/#organization", "name": "Awesome Canada", "url": "https://awesome-canada.ca/", "logo": "https://awesome-canada.ca/apple-touch-icon.png" },
         "distribution": {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
@@ -87,7 +87,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202d">
+  <link rel="stylesheet" href="css/styles.css?v=20261202e">
 </head>
 <body class="app-loading">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -401,6 +401,16 @@
     <div class="container">
       <h2 id="about-directory-title">About this directory</h2>
       <p>A curated, link-checked index of official Canadian government tools, maps, open data and civic services. It covers federal, provincial, territorial, regional and municipal sources, and every entry links to the official destination. Links are checked daily by automated link-rot tooling, and entries carry a jurisdiction, level of government, category and format. Search by keyword or narrow the list by format, level, category and region; every filtered view has a shareable URL. The catalogue is open: read it as <a href="data/resources.json">JSON</a>, as <a href="llms.txt">plain text for language models</a>, or browse the <a href="browse/">category pages</a>, each of which has a Markdown alternate. Corrections and new resources are welcome through the <a href="submit.html">submission form</a> or <a href="https://github.com/wra-sol/awesome-canada">GitHub</a>.</p>
+      <ul class="about-categories">
+        <li><a href="browse/open-data.html">Open data &amp; statistics</a></li>
+        <li><a href="browse/transit.html">Transit &amp; mobility</a></li>
+        <li><a href="browse/parks.html">Parks, trails &amp; outdoors</a></li>
+        <li><a href="browse/environment.html">Environment &amp; climate</a></li>
+        <li><a href="browse/council.html">Council &amp; democracy</a></li>
+        <li><a href="browse/health.html">Health &amp; wellness</a></li>
+        <li><a href="browse/taxes.html">Taxes &amp; revenue</a></li>
+        <li><a href="browse/elections.html">Elections &amp; democracy</a></li>
+      </ul>
     </div>
   </section>
 

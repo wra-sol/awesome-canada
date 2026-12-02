@@ -821,6 +821,19 @@ mark.hl {
   color: var(--color-slate);
 }
 
+.about-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  margin-top: var(--space-3);
+  font-size: 13px;
+}
+
+.about-categories a {
+  color: var(--color-amber-ink);
+}
+
 .about-directory a {
   color: var(--color-amber-ink);
   text-decoration: underline;
