@@ -261,7 +261,7 @@ ${sections}`;
     const itemListLd = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: `${cat.title} — Canadian government resources`,
+      name: cat.title,
       numberOfItems: items.length,
       itemListElement: items.slice(0, 50).map((r, i) => ({
         '@type': 'ListItem',
