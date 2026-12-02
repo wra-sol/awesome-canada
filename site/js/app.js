@@ -2,7 +2,21 @@
  * Awesome Canada Directory — Client-side app
  * Loads resources.json + meta.json, provides search, filter, sort, pagination.
  * Filter/search/sort/view state is mirrored into the URL so views are shareable.
+ *
+ * URL state and field sorting use the vendored CHS packages:
+ *   @chester-hill-solutions/search-params  (getListParam/setListParam upstreamed)
+ *   @chester-hill-solutions/sort           (null-aware comparators)
+ * Refresh the copies with scripts/sync-chs-vendor.sh; do not edit them here.
  */
+import {
+  getIntParam,
+  getListParam,
+  getOptionalStringParam,
+  getStringParam,
+  setListParam,
+  updateSearchParams,
+} from './vendor/chester-hill-solutions/search-params/index.js';
+import { compareNullableValues } from './vendor/chester-hill-solutions/sort/index.js';
 
 (function () {
   'use strict';
@@ -97,36 +111,40 @@
   // ---- URL state ----
   function readStateFromUrl() {
     const p = new URLSearchParams(location.search);
-    activeFilters.search = (p.get('q') || '').toLowerCase();
-    searchInput.value = p.get('q') || '';
+    const rawQuery = getStringParam(p, 'q');
+    activeFilters.search = rawQuery.toLowerCase();
+    searchInput.value = rawQuery;
     searchClear.classList.toggle('visible', activeFilters.search.length > 0);
 
     for (const [param, key] of [['kind', 'kind'], ['level', 'level'], ['cat', 'category'], ['region', 'region']]) {
-      (p.get(param) || '').split('|').filter(Boolean).forEach(v => activeFilters[key].add(v));
+      getListParam(p, param).forEach(v => activeFilters[key].add(v));
     }
     document.querySelectorAll('.filter-checkboxes input[type="checkbox"]').forEach(cb => {
       cb.checked = activeFilters[cb.dataset.filter].has(cb.value);
     });
 
-    if (p.get('sort') && [...sortSelect.options].some(o => o.value === p.get('sort'))) {
-      sortSelect.value = p.get('sort');
+    const sort = getOptionalStringParam(p, 'sort');
+    if (sort && [...sortSelect.options].some(o => o.value === sort)) {
+      sortSelect.value = sort;
     }
-    if (p.get('view') === 'table') setView('table');
-    const page = parseInt(p.get('page'), 10);
-    if (!isNaN(page) && page > 0) currentPage = page;
+    if (getOptionalStringParam(p, 'view') === 'table') setView('table');
+    const page = getIntParam(p, 'page', { min: 1 });
+    if (page != null) currentPage = page;
   }
 
   function writeStateToUrl() {
-    const p = new URLSearchParams();
-    if (activeFilters.search) p.set('q', searchInput.value.trim());
-    if (activeFilters.kind.size) p.set('kind', [...activeFilters.kind].join('|'));
-    if (activeFilters.level.size) p.set('level', [...activeFilters.level].join('|'));
-    if (activeFilters.category.size) p.set('cat', [...activeFilters.category].join('|'));
-    if (activeFilters.region.size) p.set('region', [...activeFilters.region].join('|'));
-    if (sortSelect.value !== 'random') p.set('sort', sortSelect.value);
-    if (currentView !== 'grid') p.set('view', currentView);
-    if (currentPage > 1) p.set('page', String(currentPage));
-    const qs = p.toString();
+    let updates = {
+      q: activeFilters.search ? searchInput.value.trim() : null,
+      sort: sortSelect.value !== 'random' ? sortSelect.value : null,
+      view: currentView !== 'grid' ? currentView : null,
+      page: currentPage > 1 ? currentPage : null,
+    };
+    updates = setListParam(updates, 'kind', [...activeFilters.kind]);
+    updates = setListParam(updates, 'level', [...activeFilters.level]);
+    updates = setListParam(updates, 'cat', [...activeFilters.category]);
+    updates = setListParam(updates, 'region', [...activeFilters.region]);
+    const next = updateSearchParams(new URLSearchParams(), updates);
+    const qs = next.toString();
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   }
 
@@ -523,18 +541,15 @@
     }
     const idx = sortVal.lastIndexOf('-');
     const field = sortVal.slice(0, idx);
-    const dir = sortVal.slice(idx + 1);
-    arr.sort((a, b) => {
-      let va = (a[field] || '').toString().toLowerCase();
-      let vb = (b[field] || '').toString().toLowerCase();
-      if (field === 'date') {
-        va = a.dateAdded || '2000-01-01';
-        vb = b.dateAdded || '2000-01-01';
-      }
-      if (va < vb) return dir === 'asc' ? -1 : 1;
-      if (va > vb) return dir === 'asc' ? 1 : -1;
-      return 0;
-    });
+    const sortOrder = sortVal.slice(idx + 1) === 'asc' ? 'asc' : 'desc';
+    const valueOf = (r) => {
+      if (field === 'date') return r.dateAdded ? String(r.dateAdded) : null;
+      const raw = r[field];
+      return raw == null || raw === '' ? null : String(raw).toLowerCase();
+    };
+    arr.sort((a, b) =>
+      compareNullableValues(valueOf(a), valueOf(b), (left, right) => left.localeCompare(right), sortOrder)
+    );
   }
 
   // Weighted-random ordering (Efraimidis–Spirakis): P(first) ∝ weight,
