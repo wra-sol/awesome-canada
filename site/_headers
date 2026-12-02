@@ -25,15 +25,7 @@
   Cache-Control: public, max-age=3600
 
 # Machine-readable documents: explicit type + CORS so browser-based agents can fetch them.
-/AGENTS.md
-  Content-Type: text/markdown; charset=utf-8
-  Access-Control-Allow-Origin: *
-
 /*.md
-  Content-Type: text/markdown; charset=utf-8
-  Access-Control-Allow-Origin: *
-
-/browse/*.md
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
 
