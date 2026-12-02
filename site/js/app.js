@@ -767,7 +767,10 @@ import { compareNullableValues } from './vendor/chester-hill-solutions/sort/inde
     bodyEl.innerHTML =
       '<a class="daily-name" href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener">' + escapeHtml(r.name) + '</a>' +
       '<span class="daily-meta">' + escapeHtml(catLabel(r.category)) + ' \u00b7 ' + escapeHtml(r.jurisdiction) + '</span>' +
-      '<span class="daily-desc">' + escapeHtml(r.description) + '</span>';
+      '<span class="daily-desc">' + escapeHtml(r.description) + '</span>' +
+      '<span class="daily-actions">' + likeBtnHtml(r) +
+      '<a class="card-report" href="report?resource_name=' + encodeURIComponent(r.name) +
+      '&current_url=' + encodeURIComponent(r.url) + '">Report</a></span>';
 
     document.getElementById('daily-hide')?.addEventListener('click', () => {
       dailyEl.hidden = true;
@@ -775,6 +778,8 @@ import { compareNullableValues } from './vendor/chester-hill-solutions/sort/inde
     });
 
     bodyEl.addEventListener('click', (e) => {
+      const like = e.target.closest('.like-btn');
+      if (like) { e.preventDefault(); likeResource(like); return; }
       const nameLink = e.target.closest('.daily-name');
       if (nameLink && !e.defaultPrevented) {
         acTrack('select_resource', { source: 'daily', item_name: nameLink.textContent.trim().slice(0, 100) });

@@ -922,6 +922,36 @@ main.container.browse-page {
   color: var(--color-amber-ink);
 }
 
+.browse-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}
+
+.browse-list .browse-report {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-slate);
+}
+
+.browse-list .browse-report:hover {
+  color: var(--color-danger);
+  background: rgba(155, 34, 38, 0.08);
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .browse-actions {
+    display: flex;
+    margin-left: 0;
+    margin-top: var(--space-1);
+  }
+}
+
 .browse-section {
   margin-bottom: var(--space-6);
 }
@@ -1636,6 +1666,13 @@ main.container.form-page {
   width: 13px;
   height: 13px;
   fill: var(--color-amber);
+}
+
+.daily-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
 }
 
 .daily-body {

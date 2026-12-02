@@ -58,8 +58,9 @@ function browsePageShell({ title, description, canonicalPath, body, jsonLd, mark
 ${jsonLd ? `  <script type="application/ld+json">${jsonLd}</script>\n` : ''}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=20261202h">
+  <link rel="stylesheet" href="../css/styles.css?v=20261202i">
   <script src="../js/ac-track.js?v=31ddde8" defer></script>
+  <script src="../js/quick-actions.js?v=20261202" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -256,7 +257,7 @@ ${CATEGORIES.map(c => {
     const sections = LEVEL_ORDER.filter(l => byLevel.has(l)).map(level => `    <section class="browse-section">
       <h2>${escapeHtml(level)}</h2>
       <ul class="browse-list">
-${byLevel.get(level).map(r => `        <li><a href="${escapeHtml(r.url)}" rel="noopener">${escapeHtml(r.name)}</a><span class="browse-meta">${escapeHtml(r.jurisdiction)}</span><span class="browse-desc">${escapeHtml(r.description)}</span></li>`).join('\n')}
+${byLevel.get(level).map(r => `        <li><a href="${escapeHtml(r.url)}" rel="noopener">${escapeHtml(r.name)}</a><span class="browse-meta">${escapeHtml(r.jurisdiction)}</span><span class="browse-desc">${escapeHtml(r.description)}</span><span class="browse-actions"><button type="button" class="like-btn" data-url="${escapeHtml(r.url)}" aria-pressed="false" aria-label="Like ${escapeHtml(r.name)}" title="Like this resource"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 13.8C4.6 11.4 2 9 2 6.3 2 4.4 3.5 3 5.3 3c1.1 0 2.1.5 2.7 1.4C8.6 3.5 9.6 3 10.7 3 12.5 3 14 4.4 14 6.3c0 2.7-2.6 5.1-6 7.5Z"/></svg><span class="like-count">Like</span></button><a class="browse-report" href="../report?resource_name=${encodeURIComponent(r.name)}&amp;current_url=${encodeURIComponent(r.url)}">Report</a></span></li>`).join('\n')}
       </ul>
     </section>`).join('\n');
 
