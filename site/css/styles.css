@@ -802,6 +802,31 @@ mark.hl {
 }
 
 /* Footer */
+/* About the directory — static prose for search and AI extractors */
+.about-directory {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) 0;
+}
+
+.about-directory h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.about-directory p {
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-slate);
+}
+
+.about-directory a {
+  color: var(--color-amber-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 162, 74, 0.5);
+}
+
 .site-footer {
   border-top: 1px solid var(--color-border);
   padding: var(--space-6) 0;

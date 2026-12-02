@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Canadian Government Tools, Maps &amp; Open Data — Awesome Canada</title>
-  <meta name="description" content="2,800+ official Canadian government tools, maps, open data and civic services, searchable by category, level and region. Link-checked daily.">
+  <meta name="description" content="2,800+ Canadian government tools, maps, open data and civic services — search by category, level or region. Link-checked daily.">
   <link rel="canonical" href="https://awesome-canada.ca/">
   <link rel="alternate" type="text/markdown" href="/index.md">
   <link rel="llms" href="/llms.txt">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://awesome-canada.ca/og-image.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebSite","@id":"https://awesome-canada.ca/#website","name":"Awesome Canada","url":"https://awesome-canada.ca/","description":"2,800+ curated official Canadian government resources: open data, maps, calculators and civic tools. Link-checked daily.","potentialAction":{"@type":"SearchAction","target":"https://awesome-canada.ca/?q={search_term_string}","query-input":"required name=search_term_string"}}
+  {"@context":"https://schema.org","@type":"WebSite","@id":"https://awesome-canada.ca/#website","name":"Awesome Canada","url":"https://awesome-canada.ca/","description":"A curated, link-checked index of official Canadian government tools, maps, open data and civic services.","potentialAction":{"@type":"SearchAction","target":"https://awesome-canada.ca/?q={search_term_string}","query-input":"required name=search_term_string"}}
   </script>
   <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -24,7 +24,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Awesome Canada">
   <meta property="og:title" content="Canadian Government Tools, Maps &amp; Open Data — Awesome Canada">
-  <meta property="og:description" content="2,800+ official Canadian government tools, maps, open data and civic services, searchable by category, level and region. Link-checked daily.">
+  <meta property="og:description" content="2,800+ Canadian government tools, maps, open data and civic services — search by category, level or region. Link-checked daily.">
   <meta property="og:url" content="https://awesome-canada.ca/">
   <meta property="og:image" content="https://awesome-canada.ca/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -46,8 +46,8 @@
         "@id": "https://awesome-canada.ca/#website",
         "name": "Awesome Canada",
         "url": "https://awesome-canada.ca/",
-        "description": "A curated, link-checked directory of official Canadian government tools, maps, calculators and open data.",
-        "publisher": { "@id": "https://awesome-canada.ca/#organization" },
+        "description": "A curated, link-checked index of official Canadian government tools, maps, open data and civic services.",
+        "publisher": { "@type": "Organization", "name": "Awesome Canada", "url": "https://awesome-canada.ca/", "logo": "https://awesome-canada.ca/apple-touch-icon.png" },
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
@@ -63,16 +63,17 @@
         "name": "Awesome Canada",
         "url": "https://awesome-canada.ca/",
         "logo": "https://awesome-canada.ca/apple-touch-icon.png",
+        "description": "A curated, link-checked index of official Canadian government tools, maps, open data and civic services.",
         "sameAs": ["https://github.com/wra-sol/awesome-canada"]
       },
       {
         "@type": "Dataset",
         "name": "Awesome Canada resource catalogue",
-        "description": "Structured catalogue of official Canadian government digital resources: open data portals, interactive maps, calculators, registries and civic tools, with jurisdiction, government level, category and tags for each entry.",
+        "description": "A curated, link-checked index of official Canadian government tools, maps, open data and civic services.",
         "url": "https://awesome-canada.ca/",
         "license": "https://github.com/wra-sol/awesome-canada/blob/master/LICENSE",
         "isPartOf": { "@id": "https://awesome-canada.ca/#website" },
-        "creator": { "@id": "https://awesome-canada.ca/#organization" },
+        "creator": { "@type": "Organization", "name": "Awesome Canada", "url": "https://awesome-canada.ca/", "logo": "https://awesome-canada.ca/apple-touch-icon.png" },
         "distribution": {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
@@ -86,7 +87,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202">
+  <link rel="stylesheet" href="css/styles.css?v=20261202d">
 </head>
 <body class="app-loading">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -395,6 +396,13 @@
       </noscript>
     </section>
   </main>
+
+  <section class="about-directory" aria-labelledby="about-directory-title">
+    <div class="container">
+      <h2 id="about-directory-title">About this directory</h2>
+      <p>A curated, link-checked index of official Canadian government tools, maps, open data and civic services. It covers federal, provincial, territorial, regional and municipal sources, and every entry links to the official destination. Links are checked daily by automated link-rot tooling, and entries carry a jurisdiction, level of government, category and format. Search by keyword or narrow the list by format, level, category and region; every filtered view has a shareable URL. The catalogue is open: read it as <a href="data/resources.json">JSON</a>, as <a href="llms.txt">plain text for language models</a>, or browse the <a href="browse/">category pages</a>, each of which has a Markdown alternate. Corrections and new resources are welcome through the <a href="submit.html">submission form</a> or <a href="https://github.com/wra-sol/awesome-canada">GitHub</a>.</p>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container">
