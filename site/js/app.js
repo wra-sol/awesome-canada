@@ -8,6 +8,9 @@
   'use strict';
 
   const ITEMS_PER_PAGE = 24;
+  // Trending is only worth a block when there is real recent activity; below
+  // this many liked resources the strip is noise, so it stays hidden entirely.
+  const TRENDING_MIN_ITEMS = 3;
   const COOLDOWN_KEY = 'ac-like-cooldowns';
   const SEED_KEY = 'ac-shuffle-seed';
   let allResources = [];
@@ -22,6 +25,7 @@
   let cooldowns = readCooldowns(); // url -> epoch ms when re-like allowed
   const topCache = {};             // window -> Promise of [{url, count}]
   let trendingWindow = 'day';      // active trending strip window
+  let trendingShown = false;       // becomes true once the strip has earned its place
 
   // DOM refs
   const gridEl = document.getElementById('resources-grid');
@@ -766,11 +770,10 @@
   }
 
   function initTrending() {
-    trendingEl.hidden = false;
     trendingTabs.forEach(tab => {
       tab.addEventListener('click', () => setTrendingWindow(tab.dataset.window));
     });
-    loadTrending();
+    loadTrending(true);
   }
 
   function setTrendingWindow(win) {
@@ -785,10 +788,12 @@
     loadTrending();
   }
 
-  function loadTrending() {
-    trendingItemsEl.innerHTML =
-      '<div class="trend-skel"></div><div class="trend-skel"></div><div class="trend-skel"></div>' +
-      '<div class="trend-skel"></div><div class="trend-skel"></div><div class="trend-skel"></div>';
+  function loadTrending(initial = false) {
+    if (!initial) {
+      trendingItemsEl.innerHTML =
+        '<div class="trend-skel"></div><div class="trend-skel"></div><div class="trend-skel"></div>' +
+        '<div class="trend-skel"></div><div class="trend-skel"></div><div class="trend-skel"></div>';
+    }
     ensureTop(trendingWindow).then(() => {
       if (document.querySelector(`.trending-tab[data-window="${trendingWindow}"]`)?.classList.contains('active')) {
         renderTrending();
@@ -797,16 +802,32 @@
   }
 
   function renderTrending() {
-    const items = (topData[trendingWindow] || []).slice(0, 6);
-    if (!items.length) {
+    // Only count items that still exist in the catalogue: a like on a removed URL
+    // must not keep an empty strip on the page.
+    const rows = (topData[trendingWindow] || [])
+      .slice(0, 6)
+      .map((it) => {
+        const r = allResources.find((x) => x.url === it.url);
+        return r ? { it, r } : null;
+      })
+      .filter(Boolean);
+
+    // Below the threshold on first load: do not show an empty/sparse strip at all.
+    // Once the strip has been shown, a thin window keeps its tabs and explains itself.
+    if (rows.length < TRENDING_MIN_ITEMS && !trendingShown) {
+      trendingEl.hidden = true;
+      return;
+    }
+    trendingEl.hidden = false;
+    trendingShown = true;
+
+    if (!rows.length) {
       const label = { hour: 'in the past hour', day: 'today', month: 'this month', all: 'yet' }[trendingWindow];
       trendingItemsEl.innerHTML =
         `<p class="trending-empty">No likes ${label}. Explore below and heart what you find useful.</p>`;
       return;
     }
-    trendingItemsEl.innerHTML = items.map((it, i) => {
-      const r = allResources.find(x => x.url === it.url);
-      if (!r) return '';
+    trendingItemsEl.innerHTML = rows.map(({ it, r }, i) => {
       return `<a class="trending-item" href="?q=${encodeURIComponent(r.name)}" data-url="${escapeHtml(it.url)}"` +
         ` title="Show ${escapeHtml(r.name)} in the directory">` +
         `<span class="trending-rank">${i + 1}</span>` +
