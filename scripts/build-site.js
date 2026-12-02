@@ -58,7 +58,7 @@ function browsePageShell({ title, description, canonicalPath, body, jsonLd, mark
 ${jsonLd ? `  <script type="application/ld+json">${jsonLd}</script>\n` : ''}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css?v=20261202h">
   <script src="../js/ac-track.js?v=31ddde8" defer></script>
 </head>
 <body>
@@ -260,9 +260,25 @@ ${byLevel.get(level).map(r => `        <li><a href="${escapeHtml(r.url)}" rel="n
       </ul>
     </section>`).join('\n');
 
+    const jurisdictionCount = new Set(items.map(r => r.jurisdiction)).size;
+    const levelBits = LEVEL_ORDER.filter(l => byLevel.has(l)).map(l => `${byLevel.get(l).length} ${l.toLowerCase()}`);
+    const kindCounts = {};
+    items.forEach(r => { const k = r.kind || 'website'; kindCounts[k] = (kindCounts[k] || 0) + 1; });
+    const topKinds = Object.entries(kindCounts).sort((a, b) => b[1] - a[1]).slice(0, 2)
+      .map(([k]) => (KINDS[k] || k).toLowerCase());
+    const related = (cat.related || []).map(id => CATEGORIES.find(c => c.id === id)).filter(Boolean);
+    const relatedNav = related.length
+      ? `    <nav class="browse-related" aria-label="Related categories">
+      <h2>Related categories</h2>
+      <ul>${related.map(c => `<li><a href="${c.id}">${escapeHtml(c.title)}</a></li>`).join('')}</ul>
+    </nav>`
+      : '';
+
     const body = `    <h1 class="browse-title">${escapeHtml(cat.title)}</h1>
-    <p class="browse-intro">${items.length} curated official resources. <a href="../?cat=${cat.id}">Search and filter these in the directory →</a></p>
-${sections}`;
+    <p class="browse-intro">${escapeHtml(cat.blurb || '')}</p>
+    <p class="browse-stats">${items.length} resources from ${jurisdictionCount} jurisdictions — ${levelBits.join(', ')}. Most are ${topKinds.join(' and ')}. <a href="../?cat=${cat.id}">Search and filter these in the directory →</a></p>
+${sections}
+${relatedNav}`;
 
     const itemListLd = {
       '@context': 'https://schema.org',
@@ -290,7 +306,7 @@ ${sections}`;
 
     fs.writeFileSync(path.join(browseDir, `${cat.id}.html`), browsePageShell({
       title: `${cat.title} — Canadian Government Resources | Awesome Canada`,
-      description: `${items.length} official Canadian ${cat.title.toLowerCase()} resources — direct links to government tools, maps and open data at every level.`,
+      description: `${cat.blurb || cat.title} ${items.length} official resources.`,
       canonicalPath: `/browse/${cat.id}`,
       body,
       jsonLd,

@@ -892,6 +892,36 @@ main.container.browse-page {
   color: var(--color-amber-ink);
 }
 
+.browse-stats {
+  max-width: 80ch;
+  margin: calc(-1 * var(--space-1)) 0 var(--space-6);
+  font-size: 14px;
+  color: var(--color-slate);
+}
+
+.browse-related {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.browse-related h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.browse-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+}
+
+.browse-related a {
+  color: var(--color-amber-ink);
+}
+
 .browse-section {
   margin-bottom: var(--space-6);
 }
