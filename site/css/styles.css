@@ -1027,6 +1027,13 @@ main.container.browse-page {
   visibility: hidden;
 }
 
+/* Reserve the result area while the JSON loads: without this the About block
+   and footer are visible at first paint and get pushed down by the cards,
+   which is the page's largest layout shift (CLS ~0.31). */
+.app-loading #resources-grid {
+  min-height: 100vh;
+}
+
 .app-error .filters-sidebar {
   /* Keep the rail's column so the heading and error card stay on the same anchor. */
   visibility: hidden;
