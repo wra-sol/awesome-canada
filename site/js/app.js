@@ -770,7 +770,7 @@ import { compareNullableValues } from './vendor/chester-hill-solutions/sort/inde
       '<span class="daily-desc">' + escapeHtml(r.description) + '</span>' +
       '<span class="daily-actions">' + likeBtnHtml(r) +
       '<a class="card-report" href="report?resource_name=' + encodeURIComponent(r.name) +
-      '&current_url=' + encodeURIComponent(r.url) + '">Report</a></span>';
+      '&current_url=' + encodeURIComponent(r.url) + '">Report<span class="sr-only"> ' + escapeHtml(r.name) + '</span></a></span>';
 
     document.getElementById('daily-hide')?.addEventListener('click', () => {
       dailyEl.hidden = true;
