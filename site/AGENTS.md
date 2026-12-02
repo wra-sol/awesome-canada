@@ -73,8 +73,8 @@ terms and copyright.
 
 ## Contributing and corrections
 
-- Submit a resource: https://awesome-canada.ca/submit.html
-- Report a broken or changed link: https://awesome-canada.ca/report.html
+- Submit a resource: https://awesome-canada.ca/submit
+- Report a broken or changed link: https://awesome-canada.ca/report
 - Or open an issue: https://github.com/wra-sol/awesome-canada/issues
 
 Links are checked daily; a resource can disappear or change between checks. No warranty is

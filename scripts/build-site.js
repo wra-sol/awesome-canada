@@ -158,8 +158,8 @@ ${jsonLd ? `  <script type="application/ld+json">${jsonLd}</script>\n` : ''}  <l
         <nav class="site-nav" aria-label="Main">
           <a href="../">Directory</a>
           <a href="../browse/" aria-current="page">Browse</a>
-          <a href="../submit.html">Submit a link</a>
-          <a href="../report.html">Report a broken link</a>
+          <a href="../submit">Submit a link</a>
+          <a href="../report">Report a broken link</a>
         </nav>
       </div>
     </div>
@@ -173,8 +173,8 @@ ${body}
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Search the directory</a>
         <a href="../browse/">Browse by category</a>
-        <a href="../submit.html">Submit a link</a>
-        <a href="../report.html">Report a broken link</a>
+        <a href="../submit">Submit a link</a>
+        <a href="../report">Report a broken link</a>
         <a href="../#about">About</a>
         <a href="../privacy">Privacy</a>
         <a href="https://github.com/wra-sol/awesome-canada">GitHub</a>
@@ -206,7 +206,7 @@ function buildBrowsePages(resources) {
     <ul class="browse-cat-grid">
 ${CATEGORIES.map(c => {
     const n = (byCategory.get(c.id) || []).length;
-    return `      <li><a href="${c.id}.html">${escapeHtml(c.title)}</a><span class="browse-meta">${n}</span></li>`;
+    return `      <li><a href="${c.id}">${escapeHtml(c.title)}</a><span class="browse-meta">${n}</span></li>`;
   }).join('\n')}
     </ul>`;
 
@@ -274,7 +274,7 @@ ${sections}`;
       breadcrumbLd([
         { name: 'Home', url: `${BASE_URL}/` },
         { name: 'Browse', url: `${BASE_URL}/browse/` },
-        { name: cat.title, url: `${BASE_URL}/browse/${cat.id}.html` }
+        { name: cat.title, url: `${BASE_URL}/browse/${cat.id}` }
       ]),
       itemListLd
     ]);
@@ -282,7 +282,7 @@ ${sections}`;
     fs.writeFileSync(path.join(browseDir, `${cat.id}.html`), browsePageShell({
       title: `${cat.title} — Canadian Government Resources | Awesome Canada`,
       description: `${items.length} official Canadian ${cat.title.toLowerCase()} resources — direct links to government tools, maps and open data at every level.`,
-      canonicalPath: `/browse/${cat.id}.html`,
+      canonicalPath: `/browse/${cat.id}`,
       body,
       jsonLd,
       markdownPath: `/browse/${cat.id}.md`
@@ -302,7 +302,7 @@ Catalogue JSON: ${BASE_URL}/data/resources.json
 ${mdSections}
 `;
     fs.writeFileSync(path.join(browseDir, `${cat.id}.md`), categoryMd);
-    urls.push(`${BASE_URL}/browse/${cat.id}.html`);
+    urls.push(`${BASE_URL}/browse/${cat.id}`);
   }
 
   const homeMd = `# Awesome Canada
@@ -386,7 +386,7 @@ function buildLlmsTxt(resources) {
     .filter(c => (byCategory.get(c.id) || []).length > 0)
     .map(c => {
       const items = byCategory.get(c.id);
-      return `- [${c.title}](https://awesome-canada.ca/browse/${c.id}.html): ${items.length} resources`;
+      return `- [${c.title}](https://awesome-canada.ca/browse/${c.id}): ${items.length} resources`;
     })
     .join('\n');
 
@@ -417,8 +417,8 @@ ${sections}
 
 - [Directory](https://awesome-canada.ca/): searchable, filterable directory with likes and trending rankings
 - [Browse](https://awesome-canada.ca/browse/): static pages per category
-- [Submit a link](https://awesome-canada.ca/submit.html): suggest an official Canadian government resource
-- [Report a broken link](https://awesome-canada.ca/report.html)
+- [Submit a link](https://awesome-canada.ca/submit): suggest an official Canadian government resource
+- [Report a broken link](https://awesome-canada.ca/report)
 - [Privacy](https://awesome-canada.ca/privacy)
 
 Generated ${today}.

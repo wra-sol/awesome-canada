@@ -405,7 +405,7 @@ import { compareNullableValues } from './vendor/chester-hill-solutions/sort/inde
           </div>
           <div class="card-actions">
             ${likeBtnHtml(r)}
-            <a class="card-report" href="report.html?resource_name=${encodeURIComponent(r.name)}&current_url=${encodeURIComponent(r.url)}" title="Report this link as broken">Report</a>
+            <a class="card-report" href="report?resource_name=${encodeURIComponent(r.name)}&current_url=${encodeURIComponent(r.url)}" title="Report this link as broken">Report</a>
           </div>
         </div>
       </div>
@@ -440,7 +440,7 @@ import { compareNullableValues } from './vendor/chester-hill-solutions/sort/inde
               <td>${highlight(escapeHtml(r.description), activeFilters.search)}</td>
               <td class="table-likes">${likeBtnHtml(r)}</td>
               <td>
-                <a class="table-report" href="report.html?resource_name=${encodeURIComponent(r.name)}&current_url=${encodeURIComponent(r.url)}" title="Report this link as broken">Report</a>
+                <a class="table-report" href="report?resource_name=${encodeURIComponent(r.name)}&current_url=${encodeURIComponent(r.url)}" title="Report this link as broken">Report</a>
               </td>
             </tr>
           `).join('')}
