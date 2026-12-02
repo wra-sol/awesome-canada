@@ -11,3 +11,6 @@ site/sitemap.xml
 site/data/meta.json
 worker/.dev.vars
 .dev.vars
+
+# UI hill-climb artifacts (harness, runs, scores)
+.hillclimb/

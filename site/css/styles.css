@@ -329,6 +329,66 @@ main.container {
   gap: var(--space-3);
 }
 
+/* Persistent results context — query, filters, count, page */
+.results-context {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  min-height: 28px;
+  font-size: 13px;
+  color: var(--color-slate);
+}
+
+.context-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.context-chip span {
+  color: var(--color-slate);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.context-chip:hover {
+  border-color: var(--color-amber-ink);
+}
+
+.context-chip:focus-visible {
+  outline: 2px solid var(--color-amber-ink);
+  outline-offset: 2px;
+}
+
+.context-meta {
+  margin-left: auto;
+}
+
+.context-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .view-toggle {
   display: flex;
   gap: var(--space-1);
@@ -920,6 +980,25 @@ main.container.browse-page {
   }
 }
 
+/* Data-dependent chrome is only shown once the directory data resolves.
+   A half-built rail of empty filter headings and live controls over no data
+   reads as a broken page, not a busy one. */
+.app-loading .filters-sidebar,
+.app-loading .results-header,
+.app-loading .pagination {
+  visibility: hidden;
+}
+
+.app-error .filters-sidebar {
+  /* Keep the rail's column so the heading and error card stay on the same anchor. */
+  visibility: hidden;
+}
+
+.app-error .results-header,
+.app-error .pagination {
+  display: none;
+}
+
 /* Scrollbar */
 .filter-checkboxes::-webkit-scrollbar {
   width: 4px;
@@ -1440,10 +1519,12 @@ main.container.form-page {
 
 /* Resource of the day */
 .page-heading {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--space-4);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-slate);
+  margin-bottom: var(--space-3);
+  max-width: 70ch;
 }
 
 .daily {

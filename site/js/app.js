@@ -28,6 +28,7 @@
   const tableEl = document.getElementById('resources-table');
   const paginationEl = document.getElementById('pagination');
   const emptyEl = document.getElementById('empty-state');
+  const contextEl = document.getElementById('results-context');
   const searchInput = document.getElementById('search-input');
   const searchClear = document.getElementById('search-clear');
   const sortSelect = document.getElementById('sort-select');
@@ -65,6 +66,8 @@
       categoryTitles = meta.categories || {};
       kindTitles = meta.kinds || {};
       likeCounts = likes.counts || {};
+      document.body.classList.remove('app-loading');
+      document.body.classList.add('app-ready');
       initFilters();
       initDaily();
       initTrending();
@@ -73,6 +76,9 @@
     })
     .catch(err => {
       console.error('Failed to load resources:', err);
+      document.body.classList.remove('app-loading');
+      document.body.classList.add('app-error');
+      statsBar.textContent = 'Directory unavailable';
       gridEl.innerHTML = '<div class="noscript-note"><p>Could not load the directory data. Please refresh, or <a href="https://github.com/wra-sol/awesome-canada#readme">read the list on GitHub</a>.</p></div>';
     });
 
@@ -218,6 +224,26 @@
   resetBtn.addEventListener('click', resetAll);
   emptyReset.addEventListener('click', resetAll);
 
+  contextEl?.addEventListener('click', (e) => {
+    const chip = e.target.closest('.context-chip');
+    if (!chip) return;
+    const type = chip.dataset.filterType;
+    const value = chip.dataset.filterValue;
+    if (type === 'search') {
+      activeFilters.search = '';
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+    } else if (activeFilters[type]) {
+      activeFilters[type].delete(value);
+      const box = document.querySelector(
+        `.filter-checkboxes input[data-filter="${type}"][value="${CSS.escape(value)}"]`
+      );
+      if (box) box.checked = false;
+    }
+    currentPage = 1;
+    applyFilters();
+  });
+
   function resetAll() {
     activeFilters.kind.clear();
     activeFilters.level.clear();
@@ -266,6 +292,41 @@
     writeStateToUrl();
   }
 
+  // Persistent results context: what is being scanned, and how much of it.
+  function renderContext(totalPages) {
+    if (!contextEl) return;
+    const total = allResources.length;
+    const shown = filteredResources.length;
+    const chips = [];
+    if (activeFilters.search) {
+      chips.push(chipHtml('search', '', `\u201c${searchInput.value.trim()}\u201d`));
+    }
+    const filterLabels = [
+      ['kind', kindLabel],
+      ['level', (v) => v],
+      ['category', catLabel],
+      ['region', (v) => v],
+    ];
+    for (const [key, labelFn] of filterLabels) {
+      for (const value of activeFilters[key]) chips.push(chipHtml(key, value, labelFn(value)));
+    }
+    const count = shown === total
+      ? `${total.toLocaleString('en-CA')} resources`
+      : `${shown.toLocaleString('en-CA')} of ${total.toLocaleString('en-CA')} resources`;
+    const page = totalPages > 1
+      ? ` \u00b7 Page ${currentPage} of ${totalPages}`
+      : '';
+    contextEl.innerHTML =
+      `<div class="context-chips">${chips.join('')}</div>` +
+      `<div class="context-meta"><span class="context-count">${count}${page}</span></div>`;
+  }
+
+  function chipHtml(type, value, label) {
+    return `<button type="button" class="context-chip" data-filter-type="${escapeHtml(type)}"` +
+      ` data-filter-value="${escapeHtml(value)}" aria-label="Remove filter: ${escapeHtml(label)}">` +
+      `${escapeHtml(label)}<span aria-hidden="true">\u00d7</span></button>`;
+  }
+
   function renderResults() {
     const totalPages = Math.max(1, Math.ceil(filteredResources.length / ITEMS_PER_PAGE));
     if (currentPage > totalPages) currentPage = totalPages;
@@ -279,6 +340,7 @@
       tableEl.style.display = 'none';
       paginationEl.style.display = 'none';
       emptyEl.style.display = 'block';
+      renderContext(1);
       return;
     }
 
@@ -296,6 +358,7 @@
     }
 
     renderPagination(totalPages);
+    renderContext(totalPages);
   }
 
   function renderGrid(items) {
